@@ -27,6 +27,8 @@ Contests can draw thousands of entries. Checking each one is slow, and creators 
 - One entry per wallet does not stop one person using several wallets.
 - Testnet only. Not audited.
 
+On testnet the screening fee is deployed as 1 tUSD8 per 500 entries, because faucet amounts are small. The planned real price is 10.
+
 ## Entry ownership
 Each post must contain the code `GL-` plus the last six characters of the creator's wallet, so people cannot submit someone else's post.
 

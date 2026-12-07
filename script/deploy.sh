@@ -4,4 +4,4 @@
 set -euo pipefail
 forge create src/Greenlight.sol:Greenlight --broadcast --legacy \
   --rpc-url https://rpc-test.qday.info --account greenlight-test \
-  --constructor-args 0x456569838f1d43009A91ebA4263147Afd7233483 "$PLATFORM" "$CHECKER" 10000000
+  --constructor-args 0x456569838f1d43009A91ebA4263147Afd7233483 "$PLATFORM" "$CHECKER" "${SCREENING_FEE:-1000000}"

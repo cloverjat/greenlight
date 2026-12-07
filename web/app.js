@@ -44,7 +44,7 @@ async function send(method, ...args) {
 }
 async function showCost() {
   const pool = Number($("pool").value || 0), fee = $("managed").checked ? pool * 0.15 : 0;
-  const screening = cfg.contract ? usd(await read.screeningFee(BigInt($("max").value || 1))) : String(10 * Math.ceil(($("max").value || 1) / 500));
+  const screening = cfg.contract ? usd(await read.screeningFee(BigInt($("max").value || 1))) : String(1 * Math.ceil(($("max").value || 1) / 500));
   $("cost").textContent = `You pay ${pool} prize + ${screening} screening + up to ${fee.toFixed(2)} management, in tUSD8.`;
 }
 async function create() {
