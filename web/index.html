@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenlight</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#14201a;--mute:#5d6b62;--line:#dfe4dd;--go:#147a46}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px}h1{margin:0}h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+input,textarea,button{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);width:100%;margin-top:8px}
+button{background:var(--go);color:#fff;border:0;cursor:pointer;width:auto}input[type=checkbox]{width:auto}
+label{display:block;margin-top:10px;color:var(--mute);font-size:14px}.mute{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.entry{border-top:1px solid var(--line);padding:10px 0}#msg{position:sticky;bottom:8px}
+</style></head><body><main>
+<h1>Greenlight</h1><p class="mute">Contest payouts in tUSD8. AI screens, people decide. QDay Aevum Testnet.</p>
+<button id="connect">Connect wallet</button> <span id="me" class="mute"></span>
+
+<section class="card"><h2>Create a campaign</h2>
+<label>Rules<textarea id="rules" rows="3" placeholder="Tag @project, explain one feature, no price promises"></textarea></label>
+<label>Prize pool (tUSD8)<input id="pool" type="number" min="1" value="3"></label>
+<label>Maximum entries<input id="max" type="number" min="1" value="500"></label>
+<label>Entries close in (hours)<input id="sub" type="number" value="24"></label>
+<label>Time to pick winners after that (hours)<input id="dec" type="number" value="24"></label>
+<label><input id="managed" type="checkbox"> Managed by the Greenlight team (15% of prizes paid)</label>
+<p id="cost" class="mute"></p><button id="create">Lock funds and create</button></section>
+
+<section class="card"><h2>Open a campaign</h2><input id="cid" type="number" min="1" placeholder="Campaign number"><button id="load">Open</button>
+<div id="view"></div></section>
+<div id="msg" class="card" hidden></div>
+</main>
+<script type="module" src="app.js"></script></body></html>

@@ -27,8 +27,20 @@ Contests can draw thousands of entries. Checking each one is slow, and creators 
 - One entry per wallet does not stop one person using several wallets.
 - Testnet only. Not audited.
 
+## Entry ownership
+Each post must contain the code `GL-` plus the last six characters of the creator's wallet, so people cannot submit someone else's post.
+
+## Layout
+- `src/` contract, `test/` Foundry tests
+- `web/` static page
+- `netlify/functions/screen.js` AI checker (reads the post with X oEmbed, judges with Gemini)
+
+The checker needs `CHECKER_KEY`, `GEMINI_API_KEY` and `CONTRACT` as environment variables.
+Long posts may be cut off by oEmbed, and images and video are not checked.
+
 ## Status
-Contract and tests are done. Web app, AI checker and deployment are in progress.
+Contract, web page and checker are written. Not yet deployed.
 
 ## Test
     forge test
+    npm i && forge build && anvil &   then   node scripts/e2e.mjs
